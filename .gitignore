@@ -1,0 +1,37 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Secrets produced by TinyTuya/Tuya tooling
+devices.json
+tinytuya.json
+tuya-raw.json
+snapshot.json
+*.key
+.env
+.env.*
+!.env.example
+!.env.*.example
+secrets.yaml
+**/secrets.yaml
+.esphome/
+**/.esphome/
+*.pem
+*.crt
+*.p12
+*.der
+world-cup/.goal_lights_state.json
+world-cup/goal-lights.pid
+world-cup/logs/
+world-cup/commands/
+
+# Local research clones
+references/
+
+# Firmware dumps and captures may contain credentials.
+firmware/backups/*.bin
+firmware/backups/*.rbl
+firmware/backups/*.uf2
+captures/**/*.pcap
+captures/**/*.pcapng

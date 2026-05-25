@@ -1,0 +1,82 @@
+{
+  "fixture": {
+    "fixture": {
+      "id": 123456
+    },
+    "teams": {
+      "home": {
+        "id": 26,
+        "name": "Argentina"
+      },
+      "away": {
+        "id": 6,
+        "name": "France"
+      }
+    }
+  },
+  "response": [
+    {
+      "time": {
+        "elapsed": 23,
+        "extra": null
+      },
+      "team": {
+        "id": 26,
+        "name": "Argentina"
+      },
+      "player": {
+        "id": 154,
+        "name": "L. Messi"
+      },
+      "assist": {
+        "id": 278,
+        "name": "A. Di Maria"
+      },
+      "type": "Goal",
+      "detail": "Normal Goal",
+      "comments": null
+    },
+    {
+      "time": {
+        "elapsed": 36,
+        "extra": null
+      },
+      "team": {
+        "id": 6,
+        "name": "France"
+      },
+      "player": {
+        "id": 278,
+        "name": "A. Di Maria"
+      },
+      "assist": {
+        "id": null,
+        "name": null
+      },
+      "type": "Goal",
+      "detail": "Own Goal",
+      "comments": null
+    },
+    {
+      "time": {
+        "elapsed": 43,
+        "extra": null
+      },
+      "team": {
+        "id": 6,
+        "name": "France"
+      },
+      "player": {
+        "id": 276,
+        "name": "A. Griezmann"
+      },
+      "assist": {
+        "id": null,
+        "name": null
+      },
+      "type": "Card",
+      "detail": "Yellow Card",
+      "comments": null
+    }
+  ]
+}

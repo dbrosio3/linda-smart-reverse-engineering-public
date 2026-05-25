@@ -1,0 +1,5 @@
+tinytuya>=1.13
+ltchiptool>=4.14
+bk7231tools>=1.0
+esptool>=4.8
+

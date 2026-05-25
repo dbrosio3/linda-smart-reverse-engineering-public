@@ -1,0 +1,8 @@
+Backlog Template {"NAME":"Linda A60 RGBCT TODO","GPIO":[0,0,0,0,416,417,0,0,418,419,420,0,0,0],"FLAG":0,"BASE":18}; Module 0; SetOption37 128; PWMFrequency 1000; SaveData 1; Restart 1
+
+Notes:
+- This is only for ESP8266/ESP8285 running Tasmota.
+- The GPIO array is a placeholder for 5 PWM channels.
+- Confirm the real GPIO-to-color mapping before using as final config.
+- BK7231N/BK7231T should use OpenBeken or ESPHome/LibreTiny, not classic Tasmota.
+
