@@ -139,3 +139,5 @@ nmap -Pn -sV -p 80,443,6666,6667,6668,6669,7000,8883 LAMPARA_IP
 - Backups: `firmware/backups/linda-a60-CHIP-FLASHSIZE-DATE.bin`
 - Hashes: guardar al lado como `.sha256`
 - Notas: actualizar los documentos de `docs/` con cada hallazgo real
+
+Pushgate Copilot smoke test.
