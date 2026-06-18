@@ -122,6 +122,19 @@ Estado:
 python scripts/local_control.py status
 ```
 
+Estado semantico de todas las lamparas:
+
+```bash
+python scripts/light_status.py --from-devices-json devices.json
+python scripts/light_status.py --from-devices-json devices.json --json --include-raw
+```
+
+El resumen lee el estado actual por LAN y decodifica `colour_data_v2` como
+HSV: `hue`, `saturation` y `value`. En modo `colour`, `brightness` es ese
+`value`; en modo `white`, `brightness` sale de `bright_value_v2`. Para recrear
+exactamente el estado visible tambien importan `work_mode`, `saturation` y, si
+esta en blanco, `temp_value_v2`.
+
 Encender/apagar:
 
 ```bash

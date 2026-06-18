@@ -63,6 +63,8 @@ Leer estado de una lampara:
 
 ```bash
 python scripts/local_control.py --from-devices-json devices.json --device LAMP_SELECTOR status
+python scripts/light_status.py --from-devices-json devices.json
+python scripts/light_status.py --from-devices-json devices.json --json --include-raw
 ```
 
 Encender/apagar:

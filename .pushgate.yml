@@ -1,0 +1,27 @@
+version: 2
+
+ai:
+  mode: off
+
+review:
+  target_branch: origin/main
+
+tools: []
+
+policies:
+  forbidden_paths:
+    patterns:
+      - ".env"
+      - ".env.*"
+      - "**/secrets.yaml"
+      - "dashboard/**"
+      - "world-cup/*.json"
+      - "world-cup/*.pid"
+      - "*.pem"
+      - "*.key"
+
+ignore_paths:
+  - "*.lock"
+  - "dist/**"
+  - "build/**"
+  - "coverage/**"

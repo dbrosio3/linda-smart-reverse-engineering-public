@@ -25,6 +25,14 @@ world-cup/.goal_lights_state.json
 world-cup/goal-lights.pid
 world-cup/logs/
 world-cup/commands/
+world-cup/dashboard-presets.json
+
+# Dashboard local build/dependency outputs
+dashboard/frontend/node_modules/
+dashboard/frontend/dist/
+dashboard/frontend/.vite/
+dashboard/frontend/coverage/
+.playwright-cli/
 
 # Local research clones
 references/

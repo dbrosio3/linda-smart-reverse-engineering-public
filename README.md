@@ -82,6 +82,9 @@ No se debe elegir firmware final hasta confirmar el modulo real.
 linda-smart-reverse-engineering/
 ├── README.md
 ├── SOURCES.md
+├── dashboard/
+│   ├── backend/
+│   └── frontend/
 ├── docs/
 │   ├── hardware_research.md
 │   ├── flashing_guide.md
@@ -92,6 +95,7 @@ linda-smart-reverse-engineering/
 ├── scripts/
 │   ├── local_control.py
 │   ├── fetch_tuya_devices_by_id.py
+│   ├── light_status.py
 │   ├── light_dance.py
 │   └── packet_sender.py
 ├── config/
@@ -115,6 +119,7 @@ cd /Users/Daniel/Documents/home_hack/linda-smart-reverse-engineering
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
+pip install -r dashboard/backend/requirements.txt
 
 # Descubrimiento local Tuya
 python -m tinytuya scan
@@ -122,6 +127,48 @@ python -m tinytuya scan
 # Escaneo de red cuando ya conozcas la IP
 nmap -Pn -sV -p 80,443,6666,6667,6668,6669,7000,8883 LAMPARA_IP
 ```
+
+## Dashboard local
+
+El dashboard en `dashboard/` expone una UI React + Vite y un backend FastAPI
+para monitorear fixtures, watcher, logs y controles manuales de lamparas.
+Usa token bearer simple para LAN local; cambiar `DASHBOARD_TOKEN` en `.env`
+antes de exponerlo fuera de esta Mac. El frontend valida el token con
+`/api/session` antes de guardarlo y avisa si sigue activo el token de desarrollo.
+
+Desarrollo con frontend y backend separados:
+
+```bash
+cd /Users/Daniel/Documents/home_hack/linda-smart-reverse-engineering
+source .venv/bin/activate
+pip install -r dashboard/backend/requirements.txt
+DASHBOARD_TOKEN=local-goal-lights uvicorn dashboard.backend.app.main:app --host 0.0.0.0 --port 8787 --reload
+
+cd dashboard/frontend
+npm install
+npm run dev
+```
+
+Modo empaquetado local:
+
+```bash
+cd dashboard/frontend
+npm run build
+
+cd ../..
+DASHBOARD_TOKEN=local-goal-lights uvicorn dashboard.backend.app.main:app --host 0.0.0.0 --port 8787
+```
+
+Abrir `http://localhost:8787` o `http://IP_DE_LA_MAC:8787` desde la LAN.
+
+Para desarrollo con otro origen Vite, usar `DASHBOARD_CORS_ORIGINS` con una
+lista separada por comas. En modo empaquetado FastAPI sirve el frontend desde
+el mismo origen, asi que no hace falta CORS. Las respuestas del dashboard usan
+rutas relativas y redactan token, `devices.json`, `.env`, claves Tuya locales y
+IDs completos de dispositivos antes de llegar al browser.
+
+Ver `dashboard/RUNBOOK.md` para el checklist de LAN, pruebas automatizadas,
+smoke test empaquetado y regresion de los comandos CLI existentes.
 
 ## Decision rapida por chipset
 

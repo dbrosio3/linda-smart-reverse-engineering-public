@@ -358,3 +358,6 @@ rotating palette.
 - With `--debug-frames`, restore logs show `stage=capture`,
   `stage=before-restore`, `stage=apply`, and `stage=after-restore` so you can
   confirm that restore uses the actual pre-goal state rather than a default.
+- To inspect live bulb state without triggering an animation or restore, run
+  `python scripts/light_status.py --from-devices-json devices.json`. It decodes
+  power, mode, brightness, hue, saturation, color value, and white temperature.

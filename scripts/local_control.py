@@ -53,6 +53,12 @@ def build_device(args: argparse.Namespace) -> tinytuya.BulbDevice:
     dev = tinytuya.BulbDevice(device_id, ip, local_key)
     dev.set_version(float(version))
     dev.set_socketPersistent(args.persist)
+    if args.socket_timeout is not None:
+        dev.set_socketTimeout(args.socket_timeout)
+    if args.socket_retries is not None:
+        dev.set_socketRetryLimit(args.socket_retries)
+    if args.socket_retry_delay is not None:
+        dev.set_socketRetryDelay(args.socket_retry_delay)
     return dev
 
 
@@ -64,6 +70,9 @@ def add_common_args(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--from-devices-json", help="Path to TinyTuya devices.json")
     parser.add_argument("--device", help="Device id/name/ip to select from devices.json")
     parser.add_argument("--persist", action="store_true", help="Keep TCP socket open")
+    parser.add_argument("--socket-timeout", type=float, help="TinyTuya socket timeout in seconds")
+    parser.add_argument("--socket-retries", type=int, help="TinyTuya socket retry limit")
+    parser.add_argument("--socket-retry-delay", type=float, help="TinyTuya delay between socket retries in seconds")
 
 
 def main() -> int:
@@ -117,4 +126,3 @@ def main() -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
-
